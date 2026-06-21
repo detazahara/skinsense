@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinSense - AI Skincare Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div>
+                <h1>SkinSense</h1>
+                <p>AI Skincare Assistant</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#assistant">Assistant</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main id="home" class="hero-section">
+        <section class="hero-content">
+            <p class="small-title">Clean Beauty Intelligence</p>
+
+            <h2>
+                Discover your gentle
+                <span>skincare routine</span>
+                with AI.
+            </h2>
+
+            <p class="hero-description">
+                SkinSense membantu kamu memahami jenis kulit, masalah skincare,
+                bahan aktif, dan rutinitas pagi-malam menggunakan Gemini API,
+                LangChain, LangGraph, dan LangSmith.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#assistant" class="btn-primary">Mulai Konsultasi</a>
+                <a href="#features" class="btn-secondary">Lihat Fitur</a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>4+</h3>
+                    <p>Mode Konsultasi</p>
+                </div>
+                <div>
+                    <h3>AI</h3>
+                    <p>Gemini Powered</p>
+                </div>
+                <div>
+                    <h3>Safe</h3>
+                    <p>Screening Awal</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-visual">
+            <div class="circle-bg"></div>
+
+            <div class="skin-card main-card">
+                <p>Daily Routine</p>
+                <h3>Morning Glow</h3>
+                <ul>
+                    <li>Gentle Cleanser</li>
+                    <li>Hydrating Serum</li>
+                    <li>Sunscreen SPF 30+</li>
+                </ul>
+            </div>
+
+            <div class="skin-card mini-card top-card">
+                <p>Skin Type</p>
+                <h3>Oily / Sensitive</h3>
+            </div>
+
+            <div class="skin-card mini-card bottom-card">
+                <p>Ingredient</p>
+                <h3>Niacinamide</h3>
+            </div>
+        </section>
+    </main>
+
+    <!-- FEATURES -->
+    <section id="features" class="features-section">
+        <div class="section-header">
+            <p class="small-title">Project Features</p>
+            <h2>Fitur Utama SkinSense</h2>
+            <p>
+                Dirancang sebagai sistem NLP/LLM pribadi untuk edukasi skincare
+                dan screening awal masalah kulit.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <article class="feature-card">
+                <div class="feature-icon">01</div>
+                <h3>Skin Type Analysis</h3>
+                <p>
+                    Membantu memperkirakan jenis kulit berdasarkan keluhan user,
+                    seperti berminyak, kering, sensitif, atau acne-prone.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">02</div>
+                <h3>Routine Builder</h3>
+                <p>
+                    Membuat rutinitas skincare pagi dan malam berdasarkan jenis kulit,
+                    masalah utama, dan budget user.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">03</div>
+                <h3>Ingredient Guide</h3>
+                <p>
+                    Menjelaskan bahan aktif seperti niacinamide, retinol,
+                    salicylic acid, vitamin C, dan sunscreen.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">04</div>
+                <h3>Safety Warning</h3>
+                <p>
+                    Mendeteksi tanda bahaya seperti iritasi berat, bengkak,
+                    luka, perih parah, atau reaksi alergi.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ASSISTANT -->
+    <section id="assistant" class="assistant-section">
+        <div class="assistant-wrapper">
+
+            <!-- PROFILE PANEL -->
+            <aside class="profile-panel">
+                <p class="small-title">Skin Profile</p>
+                <h2>Profil Kulit</h2>
+                <p class="panel-desc">
+                    Isi profil singkat agar jawaban SkinSense lebih sesuai.
+                </p>
+
+                <div class="form-group">
+                    <label for="skinType">Jenis Kulit</label>
+                    <select id="skinType">
+                        <option value="">Belum tahu</option>
+                        <option value="normal">Normal</option>
+                        <option value="berminyak">Berminyak</option>
+                        <option value="kering">Kering</option>
+                        <option value="kombinasi">Kombinasi</option>
+                        <option value="sensitif">Sensitif</option>
+                        <option value="acne-prone">Acne-prone</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="concern">Masalah Utama</label>
+                    <select id="concern">
+                        <option value="">Pilih masalah</option>
+                        <option value="jerawat">Jerawat</option>
+                        <option value="komedo">Komedo</option>
+                        <option value="bruntusan">Bruntusan</option>
+                        <option value="kulit kusam">Kulit kusam</option>
+                        <option value="bekas jerawat">Bekas jerawat</option>
+                        <option value="iritasi">Iritasi</option>
+                        <option value="kulit kering">Kulit kering</option>
+                        <option value="skin barrier rusak">Skin barrier rusak</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget</label>
+                    <select id="budget">
+                        <option value="">Belum ditentukan</option>
+                        <option value="hemat">Hemat</option>
+                        <option value="menengah">Menengah</option>
+                        <option value="bebas">Bebas</option>
+                    </select>
+                </div>
+
+                <div class="quick-area">
+                    <h3>Quick Prompt</h3>
+
+                    <button onclick="quickPrompt('Analisis jenis kulit saya berdasarkan keluhan yang akan saya jelaskan.')">
+                        Analisis Jenis Kulit
+                    </button>
+
+                    <button onclick="quickPrompt('Buatkan rutinitas skincare pagi dan malam untuk saya.')">
+                        Buat Routine Skincare
+                    </button>
+
+                    <button onclick="quickPrompt('Jelaskan bahan aktif skincare yang cocok untuk masalah kulit saya.')">
+                        Cek Bahan Aktif
+                    </button>
+
+                    <button onclick="quickPrompt('Kulit saya merah dan perih setelah memakai skincare baru, apa yang harus saya lakukan?')">
+                        Screening Iritasi
+                    </button>
+                </div>
+            </aside>
+
+            <!-- CHAT PANEL -->
+            <section class="chat-panel">
+                <div class="chat-header">
+                    <div>
+                        <p class="small-title">AI Consultation</p>
+                        <h2>Ask SkinSense</h2>
+                    </div>
+
+                    <div class="ai-status">
+                        <span></span>
+                        Online
+                    </div>
+                </div>
+
+                <div id="chatBox" class="chat-box">
+                    <div class="message bot-message">
+                        <div class="avatar">S</div>
+                        <div class="bubble">Hai, aku SkinSense. Ceritakan kondisi kulitmu atau pilih profil di kiri. Nanti aku bantu kasih saran skincare yang simpel dan aman.</div>
+                    </div>
+                </div>
+
+                <div class="chat-input-box">
+                    <textarea
+                        id="userInput"
+                        placeholder="Contoh: Kulit saya berminyak dan sering jerawatan, skincare apa yang cocok?"
+                    ></textarea>
+
+                    <button id="sendBtn" onclick="sendMessage()">
+                        Kirim
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            SkinSense hanya memberikan edukasi skincare dan screening awal.
+            Bukan pengganti diagnosis dokter kulit.
+        </p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
